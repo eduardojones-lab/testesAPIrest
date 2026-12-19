@@ -1,21 +1,21 @@
-# Sistema de Testes de Software
+# Sistema de Testes de API Rest
 
-Projeto acadêmico desenvolvido para a **Aula Invertida** da disciplina de Testes de Software (3º semestre), demonstrando na prática a aplicação de um **Plano de Testes completo** sobre uma API REST Java com persistência em banco de dados.
+Projeto desenvolvido para a Aula Invertida da disciplina de Testes de Software, demonstrando na prática a aplicação de um Plano de Testes completo sobre uma API REST Java com persistência em banco de dados.
 
 ---
 
 ## Sobre o Projeto
 
-Este repositório contém uma **API REST completa** desenvolvida com Java 17 e Spring Boot, utilizada como **estudo de caso prático** para demonstrar os quatro tipos de testes de software:
+É uma API REST completa desenvolvida com Java 17 e Spring Boot, utilizada como estudo de caso prático para demonstrar os quatro tipos de testes de software:
 
-| Tipo | Verificação| Ferramenta |
-|---|---|---|
-| **Funcional** | Se o sistema faz o que foi especificado | Postman |
-| **Segurança** | Se o sistema rejeita entradas inválidas | Postman |
-| **Desempenho** | Tempo de resposta e comportamento sob carga | Postman  |
-| **Usabilidade** | Se a API comunica erros de forma clara | Postman |
+| Tipo | Verificação| 
+|---|---|
+| **Funcional** | Se o sistema faz o que foi especificado | 
+| **Segurança** | Se o sistema rejeita entradas inválidas | 
+| **Desempenho** | Tempo de resposta e comportamento sob carga |
+| **Usabilidade** | Se a API comunica erros de forma clara | 
 
-O projeto foi planejado com base na norma **IEEE 829** (Standard for Software Test Documentation), aplicada em um modelo híbrido compacto, cobrindo as 10 seções essenciais do plano de testes.
+O projeto foi planejado com base na norma IEEE 829, cobrindo as 10 seções essenciais do plano de testes.
 
 ---
 
@@ -27,12 +27,12 @@ O projeto foi planejado com base na norma **IEEE 829** (Standard for Software Te
 ![Postman](https://img.shields.io/badge/Postman-FF6C37?style=for-the-badge&logo=postman&logoColor=white)
 ![Maven](https://img.shields.io/badge/Maven-C71A36?style=for-the-badge&logo=apache-maven&logoColor=white)
 
-- **Java 17** — Linguagem principal (POO)
-- **Spring Boot 3.2** — Framework REST com servidor embutido
-- **Spring Data JPA + Hibernate** — Persistência e mapeamento objeto-relacional
-- **Bean Validation** — Validações declarativas nos modelos
-- **PostgreSQL 15** — Banco de dados relacional
-- **Postman** — Execução e automação dos testes
+- **Java 17** 
+- **Spring Boot 3.2** 
+- **Spring Data JPA + Hibernate** 
+- **Bean Validation**
+- **PostgreSQL 15**
+- **Postman**
 
 ---
 
@@ -42,7 +42,7 @@ O projeto foi planejado com base na norma **IEEE 829** (Standard for Software Te
 src/
 └── main/
     └── java/br/udesc/ceavi/sistemaTestes/
-        ├── SistemaTestesApplication.java   ← Ponto de entrada
+        ├── SistemaTestesApplication.java   
         ├── controller/
         │   ├── ProdutoController.java      ← Endpoints REST de Produtos
         │   └── UsuarioController.java      ← Endpoints REST de Usuários
@@ -73,10 +73,10 @@ Postman ← Controller ← Service ← Repository ←
 
 ### Pré-requisitos
 
-- [Java JDK 17](https://adoptium.net/) instalado
-- [PostgreSQL 15](https://www.postgresql.org/download/) instalado e rodando
-- [Postman](https://www.postman.com/downloads/) para executar os testes
-- [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) (recomendado)
+- [Java JDK 17](https://adoptium.net/) 
+- [PostgreSQL 15](https://www.postgresql.org/download/) 
+- [Postman](https://www.postman.com/downloads/) 
+- [IntelliJ IDEA](https://www.jetbrains.com/idea/download/) 
 
 ### 1. Clone o repositório
 
@@ -115,17 +115,15 @@ spring.datasource.password=SUA_SENHA_AQUI
 ### 5. Confirme que está rodando
 
 ```
-==============================================
   Sistema de Testes - UDESC CEAVI
   Servidor rodando em: http://localhost:8080
-==============================================
 ```
 
 ---
 
 ## Endpoints Disponíveis
 
-### Produtos — `/api/produtos`
+### Produtos  `/api/produtos`
 
 | Método | Endpoint | Descrição | Status |
 |---|---|---|---|
@@ -141,7 +139,7 @@ spring.datasource.password=SUA_SENHA_AQUI
 | `PATCH` | `/api/produtos/{id}/estoque?quantidade=5` | Adicionar ao estoque | 200 |
 | `GET` | `/api/produtos/estatisticas` | Estatísticas gerais | 200 |
 
-### Usuários — `/api/usuarios`
+### Usuários  `/api/usuarios`
 
 | Método | Endpoint | Descrição | Status |
 |---|---|---|---|
@@ -154,23 +152,6 @@ spring.datasource.password=SUA_SENHA_AQUI
 | `GET` | `/api/usuarios/count` | Contar usuários | 200 |
 
 ---
-
-## Plano de Testes — IEEE 829 (Modelo Híbrido)
-
-O projeto inclui um **Plano de Testes completo** baseado na norma IEEE 829, aplicado de forma compacta com as 10 seções essenciais:
-
-| # | Seção | Conteúdo |
-|---|---|---|
-| 01 | Identificador | PT-CEAVI-2026-03 |
-| 02 | Referências | RF-001, HU-001~024 |
-| 03 | Introdução | API REST de Produtos · Java 17 |
-| 04 | Itens de Teste | Módulos Produtos e Usuários · 18 endpoints |
-| 05 | Riscos | Falha no banco, dados inválidos, carga |
-| 06 | Funcionalidades a Testar | CRUD completo + Login + Validações |
-| 07 | Fora do Escopo | JWT, Interface gráfica, SQL Injection avançado |
-| 08 | Abordagem | Caixa-preta via Postman · 4 tipos de teste |
-| 09 | Critérios de Aprovação | 100% funcionais · < 500ms · Zero erros 5xx |
-| 10 | Interrupção e Retomada | Banco indisponível · Mais de 30% falhas |
 
 ### Resumo dos Casos de Teste
 
@@ -238,39 +219,6 @@ Content-Type: application/json
   }
 }
 ```
-
----
-
-## Desenvolvimento
-
-Este projeto foi desenvolvido como **Aula Invertida** para a disciplina de Testes de Software:
-
-- **Instituição:** UDESC — (CEAVI)
-- **Curso:** Engenharia de Software
-- **Semestre:** 3º Semestre
-- **Formato:** Aula Invertida — apresentação preparada e ministrada pelo aluno Eduardo Jones.
-- **Tópicos abordados:**
-  - Conceito de Plano de Testes
-  - Norma IEEE 829 e seus modelos
-  - Tipos de Testes: Funcional, Segurança, Desempenho e Usabilidade.
-  - Estudo de Caso prático com Java + PostgreSQL + Postman.
-
----
-
-## Conceitos de Orientação a Objetos Aplicados
-
-O projeto demonstra na prática os quatro pilares da Orientação a Objetos:
-
-- **Encapsulamento** — atributos privados com getters/setters nas entidades
-- **Abstração** — `JpaRepository` abstrai toda a camada SQL
-- **Herança** — `RecursoNaoEncontradoException extends RuntimeException`
-- **Polimorfismo** — `GlobalExceptionHandler` com múltiplos `@ExceptionHandler`
-
----
-
-## Autor
-
-Desenvolvido por Eduardo Jones Uhlmann, aluno da **UDESC CEAVI — Engenharia de Software**
 
 ---
 

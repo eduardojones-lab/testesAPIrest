@@ -12,14 +12,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * CONTROLADOR: UsuarioController
- *
- * Endpoints para gerenciamento de usuários.
- * Inclui rota de login para demonstrar testes de SEGURANÇA.
- *
- * URL base: /api/usuarios
- */
 @RestController
 @RequestMapping("/api/usuarios")
 @CrossOrigin(origins = "*")
@@ -32,36 +24,28 @@ public class UsuarioController {
         this.usuarioService = usuarioService;
     }
 
-    // ================================================
     // GET /api/usuarios
     // Lista todos os usuários
-    // ================================================
     @GetMapping
     public ResponseEntity<List<Usuario>> listarTodos() {
         return ResponseEntity.ok(usuarioService.listarTodos());
     }
 
-    // ================================================
     // GET /api/usuarios/{id}
-    // ================================================
     @GetMapping("/{id}")
     public ResponseEntity<Usuario> buscarPorId(@PathVariable Long id) {
         return ResponseEntity.ok(usuarioService.buscarPorId(id));
     }
 
-    // ================================================
     // POST /api/usuarios
     // Cadastra novo usuário
-    // ================================================
     @PostMapping
     public ResponseEntity<Usuario> criar(@Valid @RequestBody Usuario usuario) {
         Usuario novoUsuario = usuarioService.criar(usuario);
         return ResponseEntity.status(HttpStatus.CREATED).body(novoUsuario);
     }
 
-    // ================================================
     // PUT /api/usuarios/{id}
-    // ================================================
     @PutMapping("/{id}")
     public ResponseEntity<Usuario> atualizar(
             @PathVariable Long id,
@@ -69,25 +53,15 @@ public class UsuarioController {
         return ResponseEntity.ok(usuarioService.atualizar(id, usuario));
     }
 
-    // ================================================
     // DELETE /api/usuarios/{id}
-    // ================================================
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
         usuarioService.deletar(id);
         return ResponseEntity.noContent().build();
     }
 
-    // ================================================
     // POST /api/usuarios/login
-    // Endpoint de autenticação - demonstra testes de SEGURANÇA
-    //
-    // Corpo esperado:
-    // {
-    //   "email": "usuario@email.com",
-    //   "senha": "minhasenha123"
-    // }
-    // ================================================
+    // Endpoint de autenticação 
     @PostMapping("/login")
     public ResponseEntity<Map<String, Object>> login(@RequestBody Map<String, String> credenciais) {
         String email = credenciais.get("email");
@@ -110,10 +84,8 @@ public class UsuarioController {
         return ResponseEntity.ok(resultado);
     }
 
-    // ================================================
     // GET /api/usuarios/count
-    // Conta usuários (útil para testes de desempenho)
-    // ================================================
+    // Conta usuários
     @GetMapping("/count")
     public ResponseEntity<Map<String, Object>> contarUsuarios() {
         Map<String, Object> resposta = new HashMap<>();

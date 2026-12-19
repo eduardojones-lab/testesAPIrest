@@ -10,23 +10,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * SERVIÇO: ProdutoService
- *
- * @Service = componente Spring que contém a LÓGICA DE NEGÓCIO.
- *
- * Arquitetura em camadas (padrão MVC estendido):
- *   Controller → Service → Repository → Banco de Dados
- *
- * Por que separar em Service?
- *   - Separação de responsabilidades (princípio SOLID)
- *   - A lógica de negócio fica isolada do Controller (que só recebe requisições HTTP)
- *   - Facilita a escrita de testes unitários
- *   - Se mudar o banco, só muda o Repository; o Service não é afetado
- *
- * @Autowired = injeção de dependência do Spring (IoC - Inversão de Controle)
- * Em vez de criar o Repository com "new", pedimos ao Spring que o forneça.
- */
 @Service
 @Transactional
 public class ProdutoService {
@@ -41,11 +24,8 @@ public class ProdutoService {
         this.produtoRepository = produtoRepository;
     }
 
-    // ========== OPERAÇÕES CRUD ==========
-
     /**
      * CRIAR: Salva um novo produto no banco de dados.
-     * @Transactional garante que a operação é atômica (tudo ou nada)
      */
     public Produto criar(Produto produto) {
         return produtoRepository.save(produto);
@@ -53,7 +33,6 @@ public class ProdutoService {
 
     /**
      * LER TODOS: Retorna todos os produtos cadastrados.
-     * @Transactional(readOnly = true): otimização para operações de leitura
      */
     @Transactional(readOnly = true)
     public List<Produto> listarTodos() {
@@ -78,14 +57,12 @@ public class ProdutoService {
         // Verifica se o produto existe (lança exceção se não existir)
         Produto produtoExistente = buscarPorId(id);
 
-        // Atualiza os campos
         produtoExistente.setNome(produtoAtualizado.getNome());
         produtoExistente.setDescricao(produtoAtualizado.getDescricao());
         produtoExistente.setPreco(produtoAtualizado.getPreco());
         produtoExistente.setQuantidadeEstoque(produtoAtualizado.getQuantidadeEstoque());
         produtoExistente.setCategoria(produtoAtualizado.getCategoria());
 
-        // Salva as alterações (JPA detecta que já existe e faz UPDATE)
         return produtoRepository.save(produtoExistente);
     }
 
@@ -97,8 +74,6 @@ public class ProdutoService {
         buscarPorId(id);
         produtoRepository.deleteById(id);
     }
-
-    // ========== BUSCAS ESPECIALIZADAS ==========
 
     @Transactional(readOnly = true)
     public List<Produto> buscarPorCategoria(String categoria) {

@@ -9,27 +9,6 @@ import org.springframework.stereotype.Repository;
 import java.math.BigDecimal;
 import java.util.List;
 
-/**
- * REPOSITÓRIO: ProdutoRepository
- *
- * Interface responsável pelo acesso ao banco de dados para a entidade Produto.
- *
- * Ao estender JpaRepository<Produto, Long>, ganhamos GRATUITAMENTE:
- *   - save(produto)         → INSERT ou UPDATE no banco
- *   - findById(id)          → SELECT por ID
- *   - findAll()             → SELECT * FROM produtos
- *   - deleteById(id)        → DELETE por ID
- *   - count()               → SELECT COUNT(*)
- *   - existsById(id)        → verifica se existe
- *   ... e muito mais!
- *
- * O Spring Data JPA gera a implementação automaticamente em runtime.
- * Nós só precisamos declarar a interface!
- *
- * Parâmetros do JpaRepository:
- *   - Produto: a entidade que este repositório gerencia
- *   - Long: o tipo da chave primária (id)
- */
 @Repository
 public interface ProdutoRepository extends JpaRepository<Produto, Long> {
 

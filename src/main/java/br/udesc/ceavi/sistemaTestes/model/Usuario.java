@@ -4,16 +4,7 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.time.LocalDateTime;
 
-/**
- * ENTIDADE: Usuario
- *
- * Representa um usuário do sistema.
- * Utilizada para demonstrar testes de segurança no Postman.
- *
- * Conceitos de OO aplicados:
- *   - Encapsulamento: atributos privados com getters/setters
- *   - Abstração: a classe representa o conceito de "Usuário" do mundo real
- */
+
 @Entity
 @Table(name = "usuarios",
        uniqueConstraints = {
@@ -41,7 +32,6 @@ public class Usuario {
 
     /**
      * A senha deve ter no mínimo 8 caracteres.
-     * Em um sistema real, a senha seria armazenada com hash (ex: BCrypt)
      */
     @NotBlank(message = "A senha é obrigatória")
     @Size(min = 8, message = "A senha deve ter no mínimo 8 caracteres")
@@ -60,8 +50,6 @@ public class Usuario {
 
     private LocalDateTime dataAtualizacao;
 
-    // ========== CONSTRUTORES ==========
-
     public Usuario() {
     }
 
@@ -71,8 +59,6 @@ public class Usuario {
         this.senha = senha;
         this.perfil = perfil;
     }
-
-    // ========== CICLO DE VIDA JPA ==========
 
     @PrePersist
     public void prePersist() {
@@ -84,8 +70,6 @@ public class Usuario {
     public void preUpdate() {
         this.dataAtualizacao = LocalDateTime.now();
     }
-
-    // ========== GETTERS E SETTERS ==========
 
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }

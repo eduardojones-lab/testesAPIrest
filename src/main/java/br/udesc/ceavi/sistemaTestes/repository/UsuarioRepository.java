@@ -6,13 +6,6 @@ import org.springframework.stereotype.Repository;
 
 import java.util.Optional;
 
-/**
- * REPOSITÓRIO: UsuarioRepository
- *
- * Interface responsável pelo acesso ao banco para a entidade Usuario.
- * Optional<T> representa um valor que pode ou não estar presente,
- * evitando NullPointerException.
- */
 @Repository
 public interface UsuarioRepository extends JpaRepository<Usuario, Long> {
 

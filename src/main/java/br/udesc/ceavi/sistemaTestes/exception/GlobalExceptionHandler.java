@@ -11,15 +11,6 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
-/**
- * TRATADOR GLOBAL DE EXCEÇÕES: GlobalExceptionHandler
- *
- * @RestControllerAdvice = intercepta exceções lançadas em qualquer Controller
- * e retorna respostas HTTP adequadas ao invés de erros 500 genéricos.
- *
- * Isso é fundamental para os testes de USABILIDADE:
- * o usuário da API recebe mensagens claras sobre o que deu errado.
- */
 @RestControllerAdvice
 public class GlobalExceptionHandler {
 

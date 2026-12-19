@@ -11,12 +11,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 
-/**
- * SERVIÇO: UsuarioService
- *
- * Contém a lógica de negócio para gerenciamento de usuários.
- * Inclui validações específicas para demonstrar testes de SEGURANÇA no Postman.
- */
 @Service
 @Transactional
 public class UsuarioService {
@@ -40,10 +34,6 @@ public class UsuarioService {
             );
         }
 
-        // Em produção real, a senha seria hashed com BCrypt antes de salvar:
-        // usuario.setSenha(passwordEncoder.encode(usuario.getSenha()));
-        // Para esta demonstração, salvamos diretamente.
-
         return usuarioRepository.save(usuario);
     }
 
@@ -61,7 +51,7 @@ public class UsuarioService {
     public Usuario atualizar(Long id, Usuario usuarioAtualizado) {
         Usuario usuarioExistente = buscarPorId(id);
 
-        // Se mudou o email, verifica se o novo email já está em uso por OUTRO usuário
+        // Se mudou o email, verifica se o novo email já está em uso por outro usuário
         if (!usuarioExistente.getEmail().equals(usuarioAtualizado.getEmail())) {
             if (usuarioRepository.existsByEmail(usuarioAtualizado.getEmail())) {
                 throw new IllegalArgumentException(
@@ -89,11 +79,7 @@ public class UsuarioService {
 
     /**
      * LOGIN SIMPLES: apenas para demonstração de testes de segurança.
-     *
-     * ATENÇÃO: Em produção REAL, use Spring Security com JWT!
-     * Este método é apenas didático.
-     *
-     * Retorna um mapa com informações de acesso ou lança exceção.
+     * Retorna as informações de acesso ou lança exceção.
      */
     @Transactional(readOnly = true)
     public Map<String, Object> login(String email, String senha) {
@@ -105,7 +91,7 @@ public class UsuarioService {
             throw new IllegalArgumentException("Senha incorreta");
         }
 
-        // Simula um "token" de sessão (em produção, seria JWT)
+        // Simula um "token" de sessão
         Map<String, Object> resposta = new HashMap<>();
         resposta.put("mensagem", "Login realizado com sucesso");
         resposta.put("usuarioId", usuario.getId());
